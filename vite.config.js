@@ -10,4 +10,5 @@ export default defineConfig({
   preview: {
     proxy: { '/api/payments': 'http://127.0.0.1:3002' },
   },
+  base: '/Frontend',
 })
