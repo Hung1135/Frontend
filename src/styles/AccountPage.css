@@ -1,0 +1,199 @@
+.account-page {
+  min-height: 873px;
+  margin: -24px;
+  padding: 40px 48px 48px;
+  background: #fbf9f5;
+}
+
+.account-breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  color: #9ca3af;
+  font-size: 13px;
+  line-height: 16px;
+}
+
+.account-breadcrumb a {
+  color: #71746c;
+  text-decoration: none;
+}
+
+.account-breadcrumb a:hover {
+  text-decoration: underline;
+}
+
+.account-breadcrumb [aria-current='page'] {
+  color: #334537;
+  font-weight: 600;
+}
+
+.account-layout {
+  display: flex;
+  align-items: flex-start;
+  gap: 32px;
+  margin-top: 32px;
+}
+
+.account-form {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  gap: 24px;
+  min-width: 0;
+  padding: 31px;
+  border: 1px solid #e4e2de;
+  border-radius: 12px;
+  background: #fbf9f5;
+  color: #1b1c1a;
+  box-shadow: 0 1px 1px rgb(0 0 0 / 5%);
+}
+
+.account-form-heading h1 {
+  margin: 0 0 8px;
+  font-size: 32px;
+  font-weight: 400;
+  line-height: 40px;
+  letter-spacing: -0.32px;
+}
+
+.account-form-heading p {
+  margin: 0;
+  color: #71746c;
+  font-size: 14px;
+  line-height: 23px;
+}
+
+.account-form-fields {
+  display: grid;
+  gap: 20px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.account-message {
+  margin: 0;
+  color: #334537;
+  font-size: 14px;
+}
+
+.account-error {
+  color: #a52a20;
+}
+
+.account-field a {
+  color: #334537;
+  font-size: 13px;
+}
+
+.account-page button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.account-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.account-field label {
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 16px;
+}
+
+.account-field input {
+  width: 100%;
+  height: 48px;
+  padding: 0 14px;
+  border: 1px solid #e4e2de;
+  border-radius: 8px;
+  background: #fff;
+  color: inherit;
+  font-size: 13px;
+}
+
+.account-field input::placeholder {
+  color: #92958c;
+  opacity: 1;
+}
+
+.account-form-actions,
+.account-form-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.account-form-actions {
+  justify-content: space-between;
+}
+
+.account-form-actions p {
+  margin: 0;
+  color: #71746c;
+  font-size: 13px;
+  line-height: 16px;
+}
+
+.account-form-buttons button,
+.account-form-buttons a {
+  height: 50px;
+  padding: 0 23px;
+  border: 1px solid #e4e2de;
+  border-radius: 8px;
+  background: #fff;
+  color: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.account-form-buttons a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+}
+
+.account-form-buttons .account-button-primary {
+  border-color: #334537;
+  background: #334537;
+  color: #fff;
+  font-weight: 600;
+}
+
+.account-form :is(button, a):hover {
+  opacity: 0.85;
+}
+
+.account-form :is(input, button, a):focus-visible {
+  outline: 2px solid #334537;
+  outline-offset: 2px;
+}
+
+@media (max-width: 767px) {
+  .account-page {
+    padding: 24px 16px 40px;
+  }
+
+  .account-layout {
+    flex-direction: column;
+    gap: 24px;
+    margin-top: 24px;
+  }
+
+  .account-layout > * {
+    width: 100%;
+  }
+
+  .account-form {
+    padding: 23px;
+  }
+}

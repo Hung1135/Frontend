@@ -1,0 +1,126 @@
+.order-return-page {
+  padding: 32px 32px 64px;
+  background-color: #fbf9f5;
+  min-height: 80vh;
+  box-sizing: border-box;
+}
+
+.order-return-header {
+  max-width: 1160px;
+  margin: 0 auto 28px;
+}
+
+.order-return-header h1 {
+  margin: 0 0 6px 0;
+  font-size: 26px;
+  font-weight: 700;
+  color: #111827;
+}
+
+.order-return-header p {
+  margin: 0;
+  font-size: 14.5px;
+  color: #6b7280;
+}
+
+.order-return-layout {
+  display: flex;
+  gap: 28px;
+  align-items: flex-start;
+  max-width: 1160px;
+  margin: 0 auto;
+}
+
+.order-return-main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.order-return-sidebar {
+  width: 380px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.return-confirm {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13.5px;
+  color: #374151;
+  cursor: pointer;
+  user-select: none;
+  margin-top: 4px;
+}
+
+.confirm-checkbox {
+  width: 18px;
+  height: 18px;
+  border-radius: 4px;
+  border: 1.5px solid #d1d5db;
+  background-color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.confirm-checkbox.checked {
+  background-color: #2e4334;
+  color: #ffffff;
+  font-size: 10px;
+}
+
+.order-return-main .btn-group {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+
+}
+
+.order-return-main .btn-group .btn-back {
+  display: inline-flex;
+  align-items: center;
+  padding: 10px 22px;
+  background-color: #ffffff;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  color: #374151;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+
+.order-return-main .btn-group .btn-submit {
+  width: auto;
+  padding: 10px 22px;
+  background-color: #2e4334;
+  border: none;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  color: #ffffff;
+  cursor: pointer;
+}
+
+.return-request-error {
+  margin: 0;
+  color: #b42318;
+  font-size: 14px;
+}
+
+@media (max-width: 992px) {
+  .order-return-layout {
+    flex-direction: column;
+  }
+
+  .order-return-sidebar {
+    width: 100%;
+  }
+}

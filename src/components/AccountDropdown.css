@@ -1,0 +1,106 @@
+.account-menu {
+  position: relative;
+}
+
+.account-dropdown {
+  position: absolute;
+  top: calc(100% + 12px);
+  right: 0;
+  z-index: 20;
+  width: 320px;
+  max-width: calc(100vw - 32px);
+  overflow: hidden;
+  border: 1px solid #d6d3d1;
+  border-radius: 16px;
+  background: #fff;
+  color: #292524;
+  box-shadow: 0 20px 25px -5px rgb(0 0 0 / 10%), 0 8px 10px -6px rgb(0 0 0 / 10%);
+}
+
+.account-dropdown button,
+.account-dropdown a {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  border: 0;
+  padding: 10px 20px;
+  background: transparent;
+  color: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 16px;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.account-dropdown button:hover,
+.account-dropdown a:hover {
+  background: #f5f3ef;
+}
+
+.account-dropdown svg {
+  flex-shrink: 0;
+}
+
+.account-user {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  border-bottom: 1px solid #e7e5e4;
+  padding: 16px 20px;
+}
+
+.account-avatar {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #2d4030;
+  color: #fff;
+}
+
+.account-dropdown .account-avatar svg {
+  width: 24px;
+  height: 24px;
+}
+
+.account-info {
+  min-width: 0;
+}
+
+.account-info strong {
+  display: block;
+  color: #1c1917;
+  font-size: 14px;
+  line-height: 18px;
+}
+
+.account-info span {
+  display: block;
+  margin-top: 4px;
+  color: #57534e;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 16px;
+  overflow-wrap: anywhere;
+}
+
+.account-links {
+  padding: 8px 0;
+}
+
+.account-footer {
+  border-top: 1px solid #e7e5e4;
+  padding: 6px;
+}
+
+.account-footer button {
+  border-radius: 8px;
+  padding-inline: 16px;
+  color: #dc2626;
+  font-weight: 700;
+}
