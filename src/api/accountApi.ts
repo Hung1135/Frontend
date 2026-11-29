@@ -1,5 +1,6 @@
 import { layNguoiDungHienTai } from './authApi'
 import type { NguoiDung } from './authApi'
+import { supabaseFetch } from './supabaseApi'
 
 export interface Address {
   id: string
@@ -16,11 +17,9 @@ export interface Address {
 
 export type Profile = Pick<NguoiDung, 'hoTen' | 'email' | 'phone' | 'birthday'>
 export type AddressInput = Omit<Address, 'id' | 'userId' | 'createdAt'>
-const API_URL = 'http://localhost:3001'
-
 export async function accountRequest<T>(path: string, options?: RequestInit): Promise<T> {
   let response: Response
-  try { response = await fetch(API_URL + path, options) }
+  try { response = await supabaseFetch(path, options) }
   catch { throw new Error('Không thể kết nối máy chủ. Vui lòng thử lại.') }
   if (!response.ok) throw new Error('Không thể tải hoặc lưu dữ liệu. Vui lòng thử lại.')
   return response.status === 204 ? undefined as T : response.json()

@@ -6,7 +6,6 @@ import { loadCart } from '../../store/cartSlice'
 import { getOrder, formatMoney } from '../../api/orderApi'
 import type { AccountOrder } from '../../api/orderApi'
 import { cleanupCodCart, getCodCheckout } from '../../api/checkoutApi'
-import { finalizeVnpay } from '../../api/paymentApi'
 import { currentUserId } from '../../api/accountApi'
 import { clearCheckoutDraft, readCheckoutDraft } from '../Checkout/checkoutStorage'
 import { faCheck } from '@fortawesome/free-solid-svg-icons/faCheck'
@@ -36,10 +35,6 @@ export default function OrderSuccessPage() {
     const request = orderId ? getOrder(orderId) : getCodCheckout(checkoutId!).then((order) => getOrder(order.id))
     request.then((data) => {
       if (!active) return
-      if (data.paymentMethod === 'vnpay' && data.paymentStatus !== 'paid') {
-        navigate('/thanh-toan/vnpay/ket-qua?orderId=' + encodeURIComponent(data.id), { replace: true })
-        return
-      }
       setOrder(data)
       if (data.checkoutId && readCheckoutDraft(data.userId).checkoutId === data.checkoutId) clearCheckoutDraft(data.userId)
     }).catch((error: unknown) => {
@@ -52,7 +47,7 @@ export default function OrderSuccessPage() {
     if (!order || cleaning) return
     setCleaning(true)
     try {
-      const result = order.paymentMethod === 'vnpay' ? await finalizeVnpay(order.id) : await cleanupCodCart(order.id)
+      const result = await cleanupCodCart(order.id)
       if (currentUserId() !== order.userId) return
       setCleanupFailed(result.incomplete)
       dispatch(loadCart())
@@ -89,7 +84,7 @@ export default function OrderSuccessPage() {
         {order.status !== 'cancelled' && <div className="order-success-check"><Icon icon={faCheck} /></div>}
         <h1 id="order-success-title">{order.status === 'cancelled' ? 'Đơn hàng đã hủy' : 'Đặt hàng thành công!'}</h1>
         <p>Cảm ơn bạn đã chọn Saponi. Mã đơn hàng: <strong>#{order.id}</strong></p>
-        <p>{order.paymentMethod === 'cod' ? 'Thanh toán khi nhận hàng (COD)' : 'VNPay'} · {order.paymentStatus === 'paid' ? 'Đã thanh toán' : 'Chưa thanh toán'} · Tổng tiền: <strong>{formatMoney(order.totalAmount)}</strong></p>
+        <p>Thanh toán khi nhận hàng (COD) · Tổng tiền: <strong>{formatMoney(order.totalAmount)}</strong></p>
         <div className="order-success-actions">
           <Link to={'/tai-khoan/don-hang/chi-tiet/' + encodeURIComponent(order.id)} className="order-success-primary">
             Xem đơn hàng <Icon icon={faArrowRight} />

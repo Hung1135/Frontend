@@ -1,4 +1,4 @@
-const API_URL = 'http://localhost:3001'
+import { supabaseFetch } from './supabaseApi'
 
 export type NguoiDung = {
     id: string
@@ -21,7 +21,7 @@ export type KetQuaDangKy = {
 }
 
 export async function dangNhap(email: string, matKhau: string): Promise<KetQuaDangNhap> {
-    const response = await fetch(`${API_URL}/users?email=${encodeURIComponent(email)}`)
+    const response = await supabaseFetch(`/users?email=${encodeURIComponent(email)}`)
 
     if (!response.ok) {
         return { thanhCong: false, thongBaoLoi: 'Không thể kết nối đến máy chủ' }
@@ -44,7 +44,7 @@ export async function dangNhap(email: string, matKhau: string): Promise<KetQuaDa
 }
 
 export async function kiemTraEmailDaTonTai(email: string): Promise<boolean> {
-    const response = await fetch(`${API_URL}/users?email=${encodeURIComponent(email)}`)
+    const response = await supabaseFetch(`/users?email=${encodeURIComponent(email)}`)
     const danhSach: NguoiDung[] = await response.json()
     return danhSach.length > 0
 }
@@ -58,7 +58,7 @@ export async function dangKy(hoTen: string, email: string, matKhau: string): Pro
 
     const nguoiDungMoi: Omit<NguoiDung, 'id'> = { hoTen, email, matKhau }
 
-    const response = await fetch(`${API_URL}/users`, {
+    const response = await supabaseFetch('/users', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(nguoiDungMoi),

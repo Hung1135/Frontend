@@ -8,12 +8,9 @@
   },
   "scripts": {
     "dev": "vite",
-    "server": "json-server --watch db.json --port 3001",
-    "payment": "node --experimental-strip-types --env-file-if-exists=server/.env server/index.ts",
-    "payment:tunnel": "cloudflared tunnel --url http://127.0.0.1:3003",
     "build": "vite build",
     "lint": "oxlint",
-    "typecheck": "tsc --noEmit && tsc --noEmit -p server/tsconfig.json",
+    "typecheck": "tsc --noEmit",
     "preview": "vite preview",
     "deploy": "npm run build && gh-pages -d dist"
   },
@@ -34,7 +31,6 @@
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.1.2",
-    "json-server": "^1.0.0-beta.15",
     "oxlint": "^1.88.0",
     "sass-embedded": "^1.108.1",
     "typescript": "^7.0.2",

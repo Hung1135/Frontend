@@ -1,19 +1,15 @@
 import { faTruck } from '@fortawesome/free-solid-svg-icons/faTruck'
-import { faCreditCard } from '@fortawesome/free-regular-svg-icons/faCreditCard'
 import { faMoneyBill } from '@fortawesome/free-solid-svg-icons/faMoneyBill'
 import Icon from '../../../components/Icon'
-import type { PaymentMethod } from '../checkoutStorage'
 import './CheckoutMethods.css'
 
 interface CheckoutMethodsProps {
   shippingFee: number
-  paymentMethod: PaymentMethod
   note: string
-  onPaymentChange: (method: PaymentMethod) => void
   onNoteChange: (value: string) => void
 }
 
-export default function CheckoutMethods({ shippingFee, paymentMethod, note, onPaymentChange, onNoteChange }: CheckoutMethodsProps) {
+export default function CheckoutMethods({ shippingFee, note, onNoteChange }: CheckoutMethodsProps) {
   return (
     <div className="checkout-methods">
       <section className="checkout-section" aria-labelledby="delivery-title">
@@ -42,15 +38,7 @@ export default function CheckoutMethods({ shippingFee, paymentMethod, note, onPa
 
         <div className="checkout-payment-options">
           <label className="checkout-option">
-            <input type="radio" name="checkout-payment" value="vnpay" checked={paymentMethod === 'vnpay'} onChange={() => onPaymentChange('vnpay')} />
-            <Icon icon={faCreditCard} />
-            <span className="checkout-option-info">
-              <strong>VNPAY · Thẻ ATM nội địa</strong>
-              <span>Chuyển sang cổng VNPay Sandbox để thanh toán thử nghiệm.</span>
-            </span>
-          </label>
-          <label className="checkout-option">
-            <input type="radio" name="checkout-payment" value="cod" checked={paymentMethod === 'cod'} onChange={() => onPaymentChange('cod')} />
+            <input type="radio" name="checkout-payment" value="cod" checked readOnly />
             <Icon icon={faMoneyBill} />
             <span className="checkout-option-info">
               <strong>Thanh toán khi nhận hàng (COD)</strong>

@@ -1,14 +1,13 @@
 import type { Product } from '../components/ProductCard'
 import { layNguoiDungHienTai } from './authApi'
 import { accountFilter, currentUserId } from './accountApi'
+import { supabaseFetch } from './supabaseApi'
 
 import type { CartItem } from '../../shared/checkout.ts'
 export type { CartItem } from '../../shared/checkout.ts'
 
-const API_URL = 'http://localhost:3001/cartItems'
-
 async function request(path = '', options?: RequestInit) {
-  const response = await fetch(API_URL + path, options)
+  const response = await supabaseFetch('/cartItems' + path, options)
   if (!response.ok) throw new Error('Không thể lưu hoặc tải giỏ hàng. Vui lòng thử lại.')
   return response
 }

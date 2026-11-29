@@ -21,7 +21,7 @@ export default function InforOrder({ order }: { order: AccountOrder }) {
             <hr className="order-divider" />
 
             <p className="order-customer">{order.shippingAddress.receiverName} · {order.shippingAddress.receiverPhone}</p>
-            <p className="order-payment">{order.paymentMethod === 'cod' ? 'Thanh toán khi nhận hàng (COD)' : 'Thanh toán VNPay'}</p>
+            <p className="order-payment">Thanh toán khi nhận hàng (COD)</p>
         </div>
     )
 }

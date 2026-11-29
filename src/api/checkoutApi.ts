@@ -13,11 +13,11 @@ function context(): CheckoutContext {
 }
 
 export async function createCodOrder(input: CheckoutInput) {
-  return createCheckoutOrder(input, 'cod', context())
+  return createCheckoutOrder(input, context())
 }
 
 export async function getCodCheckout(checkoutId: string) {
-  const order = await findCheckout(checkoutId, 'cod', context())
+  const order = await findCheckout(checkoutId, context())
   if (!order || order.checkoutStatus !== 'complete') throw new Error('Đơn hàng chưa được lưu đầy đủ. Vui lòng quay lại trang thanh toán để thử lại.')
   return order
 }

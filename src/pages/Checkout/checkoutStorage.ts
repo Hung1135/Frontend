@@ -1,6 +1,6 @@
 import type { ShippingDetails } from './components/ShippingForm'
 
-export type PaymentMethod = 'vnpay' | 'cod'
+export type PaymentMethod = 'cod'
 
 export interface CheckoutDraft {
   cartItemIds: string[]
@@ -16,7 +16,7 @@ export function readCheckoutDraft(userId: string): CheckoutDraft {
   try {
     const draft = JSON.parse(sessionStorage.getItem('saponi-checkout:' + userId) ?? 'null') as CheckoutDraft | null
     const fields: (keyof ShippingDetails)[] = ['receiverName', 'receiverPhone', 'email', 'province', 'district', 'ward', 'detailAddress']
-    if (!draft || !Array.isArray(draft.cartItemIds) || !draft.cartItemIds.every((id) => typeof id === 'string') || typeof draft.addressId !== 'string' || typeof draft.note !== 'string' || !['vnpay', 'cod'].includes(draft.paymentMethod)) return empty
+    if (!draft || !Array.isArray(draft.cartItemIds) || !draft.cartItemIds.every((id) => typeof id === 'string') || typeof draft.addressId !== 'string' || typeof draft.note !== 'string') return empty
     if (draft.shipping !== null && (!draft.shipping || !fields.every((field) => typeof draft.shipping?.[field] === 'string'))) return empty
     return { cartItemIds: [...new Set(draft.cartItemIds)], shipping: draft.shipping, addressId: draft.addressId, paymentMethod: draft.paymentMethod, note: draft.note, checkoutId: typeof draft.checkoutId === 'string' ? draft.checkoutId : undefined }
   } catch {

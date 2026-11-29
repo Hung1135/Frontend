@@ -1,5 +1,6 @@
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import { faChevronRight } from '@fortawesome/free-solid-svg-icons'
+import { Link } from 'react-router-dom'
 
 interface Content {
     badge: string;
@@ -13,10 +14,10 @@ export default function HomeTitle({ content }: { content: Content }) {
                 <span className="section-badge">{content.badge}</span>
                 <h2 className="section-title">{content.title}</h2>
             </div>
-            <a href="/san-pham" className="view-all">
+            <Link to="/products" className="view-all">
                 <span>Xem tất cả sản phẩm</span>
                 <FontAwesomeIcon icon={faChevronRight} />
-            </a>
+            </Link>
         </div>
     )
 }

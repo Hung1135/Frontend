@@ -57,7 +57,7 @@ export default function CancelOrderSummary({ order }: CancelOrderSummaryProps) {
 
       <div className="cancel-summary-customer">
         <strong>{order.shippingAddress.receiverName} - {order.shippingAddress.receiverPhone}</strong>
-        <p>{order.paymentMethod === 'cod' ? 'Thanh toán khi nhận hàng (COD)' : 'VNPay'} - {paymentStatusLabels[order.paymentStatus] || order.paymentStatus}</p>
+        <p>Thanh toán khi nhận hàng (COD) - {paymentStatusLabels[order.paymentStatus] || order.paymentStatus}</p>
       </div>
     </aside>
   )

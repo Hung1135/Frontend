@@ -1,5 +1,4 @@
 import type { CartItem } from '../../../api/cartApi'
-import type { PaymentMethod } from '../checkoutStorage'
 import { faTag } from '@fortawesome/free-solid-svg-icons/faTag'
 import { faArrowRight } from '@fortawesome/free-solid-svg-icons/faArrowRight'
 import Icon from '../../../components/Icon'
@@ -11,10 +10,9 @@ interface CheckoutSummaryProps {
   busy: boolean
   message: string
   submitting: boolean
-  paymentMethod: PaymentMethod
 }
 
-export default function CheckoutSummary({ products, shippingFee, busy, message, submitting, paymentMethod }: CheckoutSummaryProps) {
+export default function CheckoutSummary({ products, shippingFee, busy, message, submitting }: CheckoutSummaryProps) {
   const itemCount = products.reduce((sum, product) => sum + product.quantity, 0)
   const subtotal = products.reduce((sum, product) => sum + product.price * product.quantity, 0)
   const savings = products.reduce((sum, product) => sum + Math.max(0, (product.oldPrice ?? product.price) - product.price) * product.quantity, 0)
@@ -64,7 +62,7 @@ export default function CheckoutSummary({ products, shippingFee, busy, message, 
       </div>
 
       <button type="submit" className="checkout-pay" disabled={busy || products.length === 0}>
-        {submitting ? 'Đang xử lý...' : paymentMethod === 'cod' ? 'Đặt hàng COD' : 'Thanh toán qua VNPay'}
+        {submitting ? 'Đang xử lý...' : 'Đặt hàng COD'}
         <Icon icon={faArrowRight} />
       </button>
       {message && <p className="checkout-feedback" role="alert">{message}</p>}

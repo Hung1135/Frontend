@@ -1,4 +1,4 @@
-export type PaymentMethod = 'cod' | 'vnpay'
+export type PaymentMethod = 'cod'
 
 export interface CartItem {
   id: string
@@ -20,16 +20,6 @@ export interface ShippingAddress {
   ward: string
   detailAddress: string
   email?: string
-}
-
-export interface PaymentAttempt {
-  txnRef: string
-  amount: number
-  expiresAt: string
-  paymentUrl: string
-  status: 'pending' | 'paid' | 'failed'
-  responseCode?: string
-  transactionNo?: string
 }
 
 export interface OrderRecord {
@@ -55,7 +45,6 @@ export interface OrderRecord {
   estimatedDeliveryAt: string | null
   checkoutId?: string
   checkoutStatus?: 'creating' | 'complete'
-  vnpayAttempts?: PaymentAttempt[]
   cartCleanupPending?: boolean
   paymentTransactionNo?: string
   paymentPaidAt?: string

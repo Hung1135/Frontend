@@ -203,8 +203,8 @@ export default function RegisterForm() {
                         aria-describedby={loiForm.dieuKhoan ? 'loi-dieu-khoan' : undefined}
                     />
                     <label htmlFor="register-terms">
-                        Tôi đồng ý với <a href="/terms">Điều khoản sử dụng</a> và{' '}
-                        <a href="/privacy">Chính sách bảo mật</a> của Saponi.
+                        Tôi đồng ý với <a href={`${import.meta.env.BASE_URL}terms`}>Điều khoản sử dụng</a> và{' '}
+                        <a href={`${import.meta.env.BASE_URL}privacy`}>Chính sách bảo mật</a> của Saponi.
                     </label>
                 </div>
                 {loiForm.dieuKhoan && <p id="loi-dieu-khoan" className="register-error">{loiForm.dieuKhoan}</p>}

@@ -79,29 +79,29 @@ export default function Header({ activePage, cartCount = 0 }: HeaderProps) {
           >
             <Icon icon={faBars} />
           </button>
-          <a className="header-brand" href="/" aria-label="Saponi — Trang chủ">
+          <Link className="header-brand" to="/" aria-label="Saponi — Trang chủ">
             <img src={logo} alt="" width="40" height="40" />
             <span>Saponi</span>
-          </a>
+          </Link>
           <nav
             id="header-navigation"
             className={'header-nav' + (isMenuOpen ? ' open' : '')}
             aria-label="Điều hướng chính"
           >
             {navigation.map((item) => (
-              <a
+              <Link
                 key={item.id}
-                href={item.href}
+                to={item.href}
                 aria-current={currentPage === item.id ? 'page' : undefined}
                 onClick={() => setIsMenuOpen(false)}
               >
                 {item.label}
-              </a>
+              </Link>
             ))}
           </nav>
         </div>
 
-        <form className="header-search" role="search" action="/san-pham" method="get">
+        <form className="header-search" role="search" action={`${import.meta.env.BASE_URL}products`} method="get">
           <button type="submit" aria-label="Tìm kiếm">
             <Icon icon={faMagnifyingGlass} />
           </button>

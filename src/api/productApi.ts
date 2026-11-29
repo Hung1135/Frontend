@@ -1,6 +1,5 @@
 import type { Product } from '../components/ProductCard'
-
-const API_URL = 'http://localhost:3001'
+import { supabaseFetch } from './supabaseApi'
 
 export interface ProductDetailData {
   id: string
@@ -25,13 +24,13 @@ export interface ProductImageData {
 }
 
 export async function fetchProductDetail(productId: string): Promise<ProductDetailData | null> {
-  const res = await fetch(`${API_URL}/products/${productId}`)
+  const res = await supabaseFetch(`/products/${encodeURIComponent(productId)}`)
   if (!res.ok) return null
   return res.json()
 }
 
 export async function fetchProductImages(productId: string): Promise<ProductImageData[]> {
-  const res = await fetch(`${API_URL}/productImages?productId=${productId}&_sort=sortOrder`)
+  const res = await supabaseFetch(`/productImages?productId=${encodeURIComponent(productId)}&_sort=sortOrder`)
   if (!res.ok) return []
   return res.json()
 }
@@ -48,7 +47,7 @@ export interface ProductVariantData {
 }
 
 export async function fetchProductVariants(productId: string): Promise<ProductVariantData[]> {
-  const res = await fetch(`${API_URL}/productVariants?productId=${productId}`)
+  const res = await supabaseFetch(`/productVariants?productId=${encodeURIComponent(productId)}`)
   if (!res.ok) return []
   return res.json()
 }
@@ -66,7 +65,7 @@ export interface ReviewData {
 }
 
 export async function fetchProductReviews(productId: string): Promise<ReviewData[]> {
-  const res = await fetch(`${API_URL}/reviews?productId=${productId}`)
+  const res = await supabaseFetch(`/reviews?productId=${encodeURIComponent(productId)}`)
   if (!res.ok) return []
   const reviews: ReviewData[] = await res.json()
   return reviews.sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime())
@@ -101,8 +100,8 @@ interface ProductImage {
 
 export async function fetchProductsWithImages(): Promise<Product[]> {
   const [resProducts, resImages] = await Promise.all([
-    fetch(`${API_URL}/products`),
-    fetch(`${API_URL}/productImages`),
+    supabaseFetch('/products'),
+    supabaseFetch('/productImages'),
   ])
 
   if (!resProducts.ok) {

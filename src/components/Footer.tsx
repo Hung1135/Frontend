@@ -1,4 +1,5 @@
 import './Footer.css'
+import { Link } from 'react-router-dom'
 import saponiLogo from '../assets/saponi-logo.png'
 
 export default function Footer() {
@@ -31,7 +32,7 @@ export default function Footer() {
                     <ul className="footer-links">
                         <li><a href="#">Giỏ hàng & Thanh toán</a></li>
                         <li><a href="#">Hướng dẫn mua hàng</a></li>
-                        <li><a href="/contact">Liên hệ</a></li>
+                        <li><Link to="/contact">Liên hệ</Link></li>
                     </ul>
                 </div>
 

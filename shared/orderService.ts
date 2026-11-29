@@ -1,22 +1,22 @@
 import { CHECKOUT_SHIPPING_FEE, filterBy } from './checkout.ts'
-import type { CartItem, CheckoutContext, CheckoutInput, CheckoutVariant, OrderItem, OrderRecord, PaymentMethod } from './checkout.ts'
+import type { CartItem, CheckoutContext, CheckoutInput, CheckoutVariant, OrderItem, OrderRecord } from './checkout.ts'
 
-export async function findCheckout(checkoutId: string, method: PaymentMethod, context: CheckoutContext) {
+export async function findCheckout(checkoutId: string, context: CheckoutContext) {
   const { userId, request, checkUser } = context
   const orders = await request<OrderRecord[]>('/orders' + filterBy('checkoutId', checkoutId))
   const order = orders[0]
   checkUser()
-  if (order && (order.userId !== userId || order.paymentMethod !== method)) {
+  if (order && (order.userId !== userId || order.paymentMethod !== 'cod')) {
     throw new Error('Không tìm thấy đơn hàng của tài khoản này.')
   }
   return order
 }
 
-export async function createCheckoutOrder(input: CheckoutInput, method: PaymentMethod, context: CheckoutContext): Promise<OrderRecord> {
+export async function createCheckoutOrder(input: CheckoutInput, context: CheckoutContext): Promise<OrderRecord> {
   const { userId, request, checkUser } = context
   checkUser()
   if (!input.checkoutId || input.checkoutId.length > 100) throw new Error('Mã đặt hàng không hợp lệ.')
-  const existing = await findCheckout(input.checkoutId, method, context)
+  const existing = await findCheckout(input.checkoutId, context)
   if (existing?.checkoutStatus === 'complete') return existing
 
   const shippingAddress = {
@@ -60,7 +60,7 @@ export async function createCheckoutOrder(input: CheckoutInput, method: PaymentM
   const order = {
     userId, checkoutId: input.checkoutId, checkoutStatus: 'creating' as const,
     addressId: addresses.some((address) => address.id === input.addressId && address.userId === userId) ? input.addressId : null,
-    voucherId: null, shippingAddress, status: 'pending' as const, paymentMethod: method, paymentStatus: 'unpaid',
+    voucherId: null, shippingAddress, status: 'pending' as const, paymentMethod: 'cod', paymentStatus: 'unpaid',
     shippingMethod: 'standard', shippingCarrier: null, trackingCode: null, estimatedDeliveryAt: null,
     subtotal, shippingFee: CHECKOUT_SHIPPING_FEE, discount: 0, totalAmount: subtotal + CHECKOUT_SHIPPING_FEE,
     note: input.note.trim().slice(0, 1000) || null, cancelReason: null, cancelNote: null, cancelledAt: null, createdAt: now, updatedAt: now,
@@ -93,7 +93,7 @@ export async function createCheckoutOrder(input: CheckoutInput, method: PaymentM
     })
   } catch (error) {
     try {
-      const saved = await findCheckout(input.checkoutId, method, context)
+      const saved = await findCheckout(input.checkoutId, context)
       if (saved?.checkoutStatus === 'complete') return saved
       if (saved) {
         const items = await request<OrderItem[]>('/orderItems' + filterBy('orderId', saved.id))
@@ -114,7 +114,7 @@ export async function cleanupOrderCart(orderId: string, context: CheckoutContext
   checkUser()
   const order = await request<OrderRecord>('/orders/' + encodeURIComponent(orderId))
   checkUser()
-  if (order.userId !== userId || order.checkoutStatus !== 'complete' || (order.paymentMethod !== 'cod' && order.paymentStatus !== 'paid')) throw new Error('Chưa tìm thấy đơn hàng đã hoàn tất của bạn.')
+  if (order.userId !== userId || order.checkoutStatus !== 'complete' || order.paymentMethod !== 'cod') throw new Error('Chưa tìm thấy đơn hàng đã hoàn tất của bạn.')
   if (order.status === 'cancelled') return { removedIds: [] as string[], incomplete: true }
   const [items, cart] = await Promise.all([
     request<OrderItem[]>('/orderItems' + filterBy('orderId', orderId)), request<CartItem[]>('/cartItems' + filterBy('userId', userId)),

@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
 import type { AppDispatch, RootState } from '../../store/store'
 import { loadProducts } from '../../components/ProductSlice'
+import { supabaseFetch } from '../../api/supabaseApi'
 import ProListFilter from "./components/ProListFilter";
 import CheckboxFilter from "./components/CheckboxFilter";
 import type { FilterItem } from "./components/CheckboxFilter";
@@ -145,7 +146,7 @@ export default function ProFilter() {
     useEffect(() => {
         dispatch(loadProducts())
 
-        fetch('http://localhost:3001/brands')
+        supabaseFetch('/brands')
             .then((res) => res.json())
             .then((data) => {
                 if (Array.isArray(data)) {
@@ -159,7 +160,7 @@ export default function ProFilter() {
             })
             .catch(() => {})
 
-        fetch('http://localhost:3001/categories')
+        supabaseFetch('/categories')
             .then((res) => res.json())
             .then((data) => {
                 if (Array.isArray(data)) {
