@@ -25,8 +25,14 @@ import OrderReturn from '../pages/OrderReturn/OrderReturn'
 import CancelOrderPage from '../pages/CancelOrder/CancelOrderPage'
 import OrderTrack from '../pages/OrderTrack/OrderTrack'
 import OrderReviewPage from '../pages/OrderReview/OrderReviewPage'
+import ChatHome from '../pages/ChatAdmin/ChatHome'
 
 export const router = createBrowserRouter([
+  {
+    path: '/chat',
+    element: <ChatHome />,
+    errorElement: <ErrorPage />,
+  },
   {
     path: '/',
     element: <Layout />,

@@ -13,6 +13,7 @@ import { layNguoiDungHienTai } from '../api/authApi'
 import Header from '../components/Header'
 import Footer from '../components/Footer'
 import Icon from '../components/Icon'
+import Chatbox from '../components/Chatbox'
 
 export default function Layout() {
   const dispatch = useDispatch<AppDispatch>()
@@ -65,6 +66,7 @@ export default function Layout() {
         <Outlet />
       </main>
       <Footer />
+      <Chatbox />
       <ScrollRestoration />
     </>
   )
