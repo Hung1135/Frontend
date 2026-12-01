@@ -328,6 +328,7 @@ function scheduleReconnect() {
   }, delay)
 }
 
+
 window.addEventListener('online', () => {
   if (getChatSession() && !isManualClose) {
     if (retryTimer !== null) {
