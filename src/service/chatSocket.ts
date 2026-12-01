@@ -202,7 +202,10 @@ export async function ensureChatIdentity(userId: string) {
 
     let login = await requestChatEvent(connection, 'LOGIN', { user: credentials.user, pass: credentials.pass })
     if (login.status !== 'success') {
-      await requestChatEvent(connection, 'REGISTER', { user: credentials.user, pass: credentials.pass })
+      const registration = await requestChatEvent(connection, 'REGISTER', { user: credentials.user, pass: credentials.pass })
+      if (registration.status !== 'success') {
+        throw new Error(registration.mes || login.mes || 'Không thể đăng ký tài khoản chat.')
+      }
       login = await requestChatEvent(connection, 'LOGIN', { user: credentials.user, pass: credentials.pass })
     }
 
