@@ -1,57 +1,49 @@
-import { useMemo, useState } from 'react'
-import ChatUser, { type ChatConversation, type ChatMessage } from './ChatUser'
+import { useEffect, useState } from 'react'
+import ChatUser, { type ChatMessage } from './ChatUser'
+import { loadAdminChatConversations, markAdminChatRead, saveAdminChatMessage, type LocalChatConversation } from '../../service/chatLocalStore'
 import './chat-admin.css'
 
-const initialConversations: ChatConversation[] = [
-  { id: '1', name: 'Nguyễn Minh Anh', initials: 'MA', color: 'rose', preview: 'Shop tư vấn giúp mình loại xà phòng cho da nhạy cảm nhé', time: '10:42', unread: 2, online: true },
-  { id: '2', name: 'Trần Hoàng Nam', initials: 'HN', color: 'blue', preview: 'Mình đã nhận được hàng rồi, cảm ơn shop!', time: '10:18', online: true },
-  { id: '3', name: 'Lê Thu Hà', initials: 'TH', color: 'gold', preview: 'Sản phẩm này có dùng được cho bé không ạ?', time: '09:56', unread: 1 },
-  { id: '4', name: 'Phạm Quốc Bảo', initials: 'QB', color: 'green', preview: 'Cho mình xin thông tin về đơn hàng #SP2408', time: 'Hôm qua' },
-  { id: '5', name: 'Võ Ngọc Linh', initials: 'NL', color: 'lavender', preview: 'Dạ vâng, mình sẽ đặt hàng hôm nay ạ', time: 'Hôm qua' },
-  { id: '6', name: 'Đặng Hải Yến', initials: 'HY', color: 'peach', preview: 'Shop có chương trình ưu đãi nào không?', time: 'T2' },
-]
-
-const sampleMessages: Record<string, ChatMessage[]> = {
-  '1': [
-    { id: 'm1', from: 'customer', text: 'Chào shop, mình đang tìm xà phòng dịu nhẹ cho da nhạy cảm ạ.', time: '10:35' },
-    { id: 'm2', from: 'admin', text: 'Chào bạn Minh Anh 🌿 Saponi có dòng xà phòng yến mạch rất dịu nhẹ, phù hợp với da nhạy cảm đó ạ.', time: '10:37' },
-    { id: 'm3', from: 'customer', text: 'Sản phẩm có hương liệu không shop?', time: '10:40' },
-    { id: 'm4', from: 'customer', text: 'Shop tư vấn giúp mình loại xà phòng cho da nhạy cảm nhé', time: '10:42' },
-  ],
-  '2': [
-    { id: 'm1', from: 'customer', text: 'Mình đã nhận được hàng rồi, đóng gói rất cẩn thận.', time: '10:12' },
-    { id: 'm2', from: 'admin', text: 'Saponi cảm ơn bạn Nam đã ủng hộ! Chúc bạn có trải nghiệm thật dễ chịu nhé 💚', time: '10:15' },
-    { id: 'm3', from: 'customer', text: 'Mình đã nhận được hàng rồi, cảm ơn shop!', time: '10:18' },
-  ],
-  '3': [
-    { id: 'm1', from: 'customer', text: 'Sản phẩm này có dùng được cho bé không ạ?', time: '09:56' },
-  ],
+function formatMessageTime(value: string) {
+  const date = new Date(value)
+  return Number.isNaN(date.getTime()) ? value : date.toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' })
 }
 
 export default function ChatHome() {
-  const [conversations, setConversations] = useState(initialConversations)
-  const [selectedId, setSelectedId] = useState(initialConversations[0].id)
+  const [conversations, setConversations] = useState<LocalChatConversation[]>([])
+  const [selectedId, setSelectedId] = useState('')
   const [showThreadOnMobile, setShowThreadOnMobile] = useState(false)
-  const [search, setSearch] = useState('')
-  const [messagesByConversation, setMessagesByConversation] = useState(sampleMessages)
+
+  useEffect(() => {
+    const refresh = () => setConversations(loadAdminChatConversations())
+    const refreshFromStorage = (event: StorageEvent) => {
+      if (event.key === 'saponi:adminChat:conversations:v1') refresh()
+    }
+
+    refresh()
+    window.addEventListener('chat:inbox-updated', refresh)
+    window.addEventListener('storage', refreshFromStorage)
+    return () => {
+      window.removeEventListener('chat:inbox-updated', refresh)
+      window.removeEventListener('storage', refreshFromStorage)
+    }
+  }, [])
+
   const selectedConversation = conversations.find((item) => item.id === selectedId) ?? conversations[0]
-  const visibleConversations = useMemo(
-    () => conversations.filter((item) => item.name.toLowerCase().includes(search.trim().toLowerCase())),
-    [conversations, search],
-  )
+  const visibleConversations = conversations
+  const messages: ChatMessage[] = (selectedConversation?.messages ?? []).map((message) => ({
+    ...message,
+    time: formatMessageTime(message.time),
+  }))
 
   function selectConversation(id: string) {
     setSelectedId(id)
     setShowThreadOnMobile(true)
-    setConversations((items) => items.map((item) => item.id === id ? { ...item, unread: 0 } : item))
+    markAdminChatRead(id)
   }
 
   function sendMessage(text: string) {
-    const trimmed = text.trim()
-    if (!trimmed || !selectedConversation) return
-    const message: ChatMessage = { id: `${Date.now()}`, from: 'admin', text: trimmed, time: new Date().toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' }) }
-    setMessagesByConversation((items) => ({ ...items, [selectedId]: [...(items[selectedId] ?? []), message] }))
-    setConversations((items) => items.map((item) => item.id === selectedId ? { ...item, preview: trimmed, time: 'Vừa xong' } : item))
+    if (!selectedConversation) return
+    saveAdminChatMessage({ id: selectedConversation.id, name: selectedConversation.name }, text, 'admin')
   }
 
   return (
@@ -60,17 +52,16 @@ export default function ChatHome() {
         <aside className="chat-inbox">
           <div className="conversation-list">
             {visibleConversations.map((conversation) => (
-              <button type="button" key={conversation.id} className={`conversation-row${selectedId === conversation.id ? ' is-selected' : ''}`} onClick={() => selectConversation(conversation.id)}>
-                <span className={`avatar avatar-${conversation.color}`}>{conversation.initials}{conversation.online && <i />}</span>
+              <button type="button" key={conversation.id} className={`conversation-row${selectedConversation?.id === conversation.id ? ' is-selected' : ''}`} onClick={() => selectConversation(conversation.id)}>
+                <span className={`avatar avatar-${conversation.color}`}>{conversation.initials}</span>
                 <span className="conversation-copy"><span className="conversation-name">{conversation.name}</span><span className="conversation-preview">{conversation.preview}</span></span>
-                <span className="conversation-meta"><time>{conversation.time}</time>{conversation.unread ? <b className="unread-count">{conversation.unread}</b> : null}</span>
+                <span className="conversation-meta"><time>{formatMessageTime(conversation.time)}</time>{conversation.unread ? <b className="unread-count">{conversation.unread}</b> : null}</span>
               </button>
             ))}
-            {visibleConversations.length === 0 && <p className="empty-search">Không tìm thấy cuộc trò chuyện.</p>}
+            {visibleConversations.length === 0 && <p className="empty-search">Chưa có khách hàng nhắn tin.</p>}
           </div>
-      
         </aside>
-        <ChatUser conversation={selectedConversation} messages={messagesByConversation[selectedId] ?? []} onSend={sendMessage} onBack={() => setShowThreadOnMobile(false)} />
+        <ChatUser conversation={selectedConversation} messages={messages} onSend={sendMessage} onBack={() => setShowThreadOnMobile(false)} />
       </section>
     </main>
   )
