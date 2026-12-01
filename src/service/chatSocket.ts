@@ -1,5 +1,4 @@
 const WS_URL = 'wss://chat.longapp.io.vn/chat/chat'
-const STORAGE_KEY = 'chat_session_auth'
 const TWO_HOURS_MS = 2 * 60 * 60 * 1000
 const MAX_RETRY_DELAY = 30_000
 const CONNECT_TIMEOUT_MS = 10_000
@@ -24,37 +23,18 @@ let connecting: Promise<WebSocket> | null = null
 let retryCount = 0
 let retryTimer: number | null = null
 let isManualClose = false
+let activeChatSession: StoredSession | null = null
 
 export function saveChatSession(user: string, code: string) {
-  const session: StoredSession = { user, code, firstDisconnectAt: null }
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(session))
+  activeChatSession = { user, code, firstDisconnectAt: null }
 }
 
 function getChatSession(): StoredSession | null {
-  const raw = localStorage.getItem(STORAGE_KEY)
-  if (!raw) return null
-
-  try {
-    const session: unknown = JSON.parse(raw)
-    if (
-      typeof session === 'object' && session !== null &&
-      'user' in session && typeof session.user === 'string' &&
-      'code' in session && typeof session.code === 'string'
-    ) {
-      const firstDisconnectAt = 'firstDisconnectAt' in session && typeof session.firstDisconnectAt === 'number'
-        ? session.firstDisconnectAt
-        : null
-      return { user: session.user, code: session.code, firstDisconnectAt }
-    }
-  } catch {
-    return null
-  }
-
-  return null
+  return activeChatSession
 }
 
 export function clearChatSession() {
-  localStorage.removeItem(STORAGE_KEY)
+  activeChatSession = null
 }
 
 export function hasChatSession() {
@@ -167,24 +147,17 @@ export function connectChatSocket(): Promise<WebSocket> {
 
 const identityPromises = new Map<string, Promise<ChatCredentials>>()
 
-function chatCredentialsFor(userId: string) {
-  const key = `saponi:chat:credentials:${encodeURIComponent(userId)}`
-  const saved = localStorage.getItem(key)
-  if (saved) {
-    try {
-      const credentials = JSON.parse(saved) as ChatCredentials
-      if (credentials.user && credentials.pass) return credentials
-    } catch {
-      localStorage.removeItem(key)
-    }
-  }
+const identityCredentials = new Map<string, ChatCredentials>()
 
-  const normalizedId = userId.toLowerCase().replace(/[^a-z0-9_]/g, '_').replace(/^_+|_+$/g, '')
+function chatCredentialsFor(userId: string) {
+  const saved = identityCredentials.get(userId)
+  if (saved) return saved
+
   const credentials = {
-    user: `saponi_${normalizedId || crypto.randomUUID().replaceAll('-', '')}`,
+    user: `saponi_${crypto.randomUUID().replaceAll('-', '')}`,
     pass: crypto.randomUUID(),
   }
-  localStorage.setItem(key, JSON.stringify(credentials))
+  identityCredentials.set(userId, credentials)
   return credentials
 }
 
@@ -315,7 +288,6 @@ function scheduleReconnect() {
 
   if (!session.firstDisconnectAt) {
     session.firstDisconnectAt = Date.now()
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(session))
   }
 
   if (Date.now() - session.firstDisconnectAt > TWO_HOURS_MS) {
